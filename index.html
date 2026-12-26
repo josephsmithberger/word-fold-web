@@ -3,7 +3,9 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>word-fold</title>
+		<title>Word Fold</title>
+		<link rel="preload" href="index.wasm" as="fetch" crossorigin>
+		<link rel="preload" href="index.pck" as="fetch" crossorigin>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -111,8 +113,12 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":9737324,"index.wasm":38457116},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":4112056,"index.wasm":38457116},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
+// QR joins can go straight to the character screen without loading the 3D title scene.
+if (/^[A-Z0-9]{4}$/i.test(new URLSearchParams(location.search).get('room') || '')) {
+	GODOT_CONFIG.args.push('res://scenes/player/character_creator.tscn');
+}
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
